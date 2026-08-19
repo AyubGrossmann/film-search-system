@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Ошибка • Film Search{% endblock %}
+{% block content %}
+<div class="empty error-box">
+    <div>⚠️</div>
+    <h1>Что-то пошло не так</h1>
+    <p>{{ message }}</p>
+    <a class="button" href="{{ url_for('index') }}">← На главную</a>
+</div>
+{% endblock %}

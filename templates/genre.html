@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Жанр и годы • Film Search{% endblock %}
+{% block content %}
+<section class="page-title">
+    <span class="eyebrow">FILTER SEARCH</span>
+    <h1>🎭 Поиск по жанру и годам</h1>
+    <p>Выберите жанр и диапазон {{ min_year }}–{{ max_year }}.</p>
+</section>
+
+<section class="panel">
+    {% if error %}
+        <div class="alert">{{ error }}</div>
+    {% endif %}
+    <form class="filter-form" action="{{ url_for('genre_search') }}" method="get">
+        <label>Жанр
+            <select name="genre_id" required>
+                <option value="">Выберите жанр</option>
+                {% for category in categories %}
+                <option value="{{ category.category_id }}">{{ category.name }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <label>Год от
+            <input type="number" name="start_year" min="{{ min_year }}" max="{{ max_year }}" required>
+        </label>
+        <label>Год до
+            <input type="number" name="end_year" min="{{ min_year }}" max="{{ max_year }}" required>
+        </label>
+        <button type="submit">🎬 Найти фильмы</button>
+    </form>
+</section>
+
+<section class="mini-grid">
+{% for category in categories %}
+    <a href="{{ url_for('genre_search', genre_id=category.category_id, start_year=min_year, end_year=max_year) }}">
+        <span>🎞️</span>{{ category.name }}
+    </a>
+{% endfor %}
+</section>
+{% endblock %}

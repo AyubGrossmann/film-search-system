@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Результаты • Film Search{% endblock %}
+
+{% block content %}
+<section class="page-title compact">
+    <span class="eyebrow">SEARCH RESULTS</span>
+    <h1>{{ title }}</h1>
+    <p>Найдено: <strong>{{ total }}</strong></p>
+</section>
+
+{% if movies %}
+<div class="movie-grid">
+{% for movie in movies %}
+    <article class="movie-card">
+        <div class="movie-poster">
+            <img src="{{ url_for('static', filename='img/film.svg') }}" alt="">
+            <span>{{ movie.release_year }}</span>
+        </div>
+        <div class="movie-info">
+            <h2>{{ movie.title }}</h2>
+            {% if movie.category %}
+                <p>🎭 {{ movie.category }}</p>
+            {% endif %}
+            <span class="movie-id">Film ID: {{ movie.film_id }}</span>
+        </div>
+    </article>
+{% endfor %}
+</div>
+{% else %}
+<div class="empty">
+    <div>🍿</div>
+    <h2>{{ empty_message }}</h2>
+    <a class="button" href="{{ url_for('index') }}">← Новый поиск</a>
+</div>
+{% endif %}
+
+{% if total_pages > 1 %}
+<div class="pagination">
+    {% if prev_url %}
+        <a href="{{ prev_url }}">← Назад</a>
+    {% endif %}
+
+    <span>Страница {{ page }} из {{ total_pages }}</span>
+
+    {% if next_url %}
+        <a href="{{ next_url }}">Вперёд →</a>
+    {% endif %}
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Жанры • Film Search{% endblock %}
+{% block content %}
+<section class="page-title">
+    <span class="eyebrow">MOVIE CATEGORIES</span>
+    <h1>🎭 Все жанры</h1>
+    <p>Выберите жанр, чтобы сразу перейти к поиску.</p>
+</section>
+<div class="genre-grid">
+{% for category in categories %}
+    <a class="genre-card" href="{{ url_for('genre_search') }}">
+        <span class="genre-number">{{ "%02d"|format(loop.index) }}</span>
+        <h2>{{ category.name }}</h2>
+        <span>Открыть поиск →</span>
+    </a>
+{% endfor %}
+</div>
+{% endblock %}

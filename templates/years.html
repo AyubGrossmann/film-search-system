@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Годы • Film Search{% endblock %}
+{% block content %}
+<section class="page-title">
+    <span class="eyebrow">DATABASE RANGE</span>
+    <h1>📅 Диапазон годов</h1>
+</section>
+<div class="year-display">
+    <div><span>МИНИМАЛЬНЫЙ ГОД</span><strong>{{ min_year }}</strong></div>
+    <div class="dash">—</div>
+    <div><span>МАКСИМАЛЬНЫЙ ГОД</span><strong>{{ max_year }}</strong></div>
+</div>
+<a class="big-button" href="{{ url_for('genre_search') }}">🎬 Перейти к поиску</a>
+{% endblock %}

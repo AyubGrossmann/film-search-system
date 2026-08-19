@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Статистика • Film Search{% endblock %}
+{% block content %}
+<section class="page-title">
+    <span class="eyebrow">MONGODB ANALYTICS</span>
+    <h1>📊 Статистика запросов</h1>
+    <p>История поисков сохраняется в MongoDB.</p>
+</section>
+
+<div class="stats-columns">
+<section class="panel">
+    <h2>🔥 5 самых популярных</h2>
+    {% if popular %}
+        {% for row in popular %}
+        <div class="stat-row">
+            <span class="rank">{{ loop.index }}</span>
+            <div>
+                <b>{{ row.title }}</b>
+                <small>{{ row.details }}</small>
+            </div>
+            <strong>{{ row.frequency }}×</strong>
+        </div>
+        {% endfor %}
+    {% else %}
+        <p class="muted">Статистика пока пуста.</p>
+    {% endif %}
+</section>
+
+<section class="panel">
+    <h2>🕘 5 последних уникальных</h2>
+    {% if recent %}
+        {% for row in recent %}
+        <div class="stat-row">
+            <span class="rank">{{ loop.index }}</span>
+            <div>
+                <b>{{ row.title }}</b>
+                <small>{{ row.details }}</small>
+            </div>
+            <span>{{ row.results_count }} результатов</span>
+        </div>
+        {% endfor %}
+    {% else %}
+        <p class="muted">Статистика пока пуста.</p>
+    {% endif %}
+</section>
+</div>
+{% endblock %}

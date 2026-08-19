@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Главная • Film Search{% endblock %}
+{% block content %}
+<section class="hero">
+    <div>
+        <span class="eyebrow">PYTHON DATABASE PROJECT</span>
+        <h1>Найди свой<br><strong>идеальный фильм</strong></h1>
+        <p>Быстрый поиск по названию, жанру и годам с красивым веб-интерфейсом.</p>
+    </div>
+    <img src="{{ url_for('static', filename='img/hero.svg') }}" alt="Film search">
+</section>
+
+<section class="cards">
+    <a class="card card-search" href="#keyword">
+        <img src="{{ url_for('static', filename='img/search.svg') }}" alt="">
+        <h2>Поиск фильма</h2>
+        <p>Найти фильм по названию или части названия.</p>
+        <span class="button">ОТКРЫТЬ →</span>
+    </a>
+
+    <a class="card card-genre" href="{{ url_for('genre_search') }}">
+        <img src="{{ url_for('static', filename='img/genre.svg') }}" alt="">
+        <h2>Жанр + годы</h2>
+        <p>Выбрать жанр и точный диапазон выпуска.</p>
+        <span class="button">ОТКРЫТЬ →</span>
+    </a>
+
+    <a class="card card-stats" href="{{ url_for('statistics') }}">
+        <img src="{{ url_for('static', filename='img/stats.svg') }}" alt="">
+        <h2>Статистика</h2>
+        <p>Популярные и последние уникальные запросы.</p>
+        <span class="button">ОТКРЫТЬ →</span>
+    </a>
+
+    <a class="card card-years" href="{{ url_for('years') }}">
+        <img src="{{ url_for('static', filename='img/calendar.svg') }}" alt="">
+        <h2>Диапазон годов</h2>
+        <p>Посмотреть минимальный и максимальный год.</p>
+        <span class="button">ОТКРЫТЬ →</span>
+    </a>
+</section>
+
+<section id="keyword" class="panel">
+    <div class="panel-heading">
+        <span>🔎</span>
+        <div>
+            <h2>Поиск по названию</h2>
+            <p>Например: <b>mann</b>, <b>q</b> или <b>star</b>.</p>
+        </div>
+    </div>
+    <form class="search-form" action="{{ url_for('search') }}" method="get">
+        <input name="keyword" required minlength="1" placeholder="Введите название фильма...">
+        <button type="submit">🔍 Найти фильмы</button>
+    </form>
+</section>
+
+<section class="quick-links">
+    <a href="{{ url_for('genres') }}">🎭 Все жанры</a>
+    <a href="{{ url_for('years') }}">📅 {{ min_year }}–{{ max_year }}</a>
+    <a href="{{ url_for('statistics') }}">📊 История запросов</a>
+</section>
+{% endblock %}
